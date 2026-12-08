@@ -28,10 +28,12 @@ CI (`.github/workflows/ci.yml`) runs markdownlint + lychee on every push/PR to `
 ## Architecture & moving parts
 
 - **`README.md`** — single deliverable. Hand-authored HTML+Markdown mirroring the owner's CV site **alexeyserdtse.com** (terminal style). Order: hero → About → Stack → Impact → Experience → How I work with AI → Projects → Education → contact. Each section opens with a shell-command caption (`<sub><code>$ cat about.md</code></sub>`) above the heading, like the site. Text follows the owner's LinkedIn and site — keep them in sync, title is "Data Engineer", no phone number, never say he is job hunting. Don't reorder without asking.
-- **`assets/hero-terminal.svg`** — hand-authored terminal-window banner: prompt bar `alexey@lakehouse:~$`, status line, `$ whoami` name, role, and a medallion motif (api/postgres → bronze → silver → gold) animated with SMIL. All animated elements carry `class="flow"` and are hidden by an embedded `prefers-reduced-motion` style — keep new animation behind that class, subtle and slow (~3s cycles).
+- **`assets/hero-terminal.svg`** — terminal-window banner: prompt bar `alexey@lakehouse:~$`, `$ whoami` name, the LinkedIn headline (`Data Engineer | AI-Assisted Development` / `Databricks · PySpark · AWS · Airflow · Snowflake`), and on the right the site's hero diagram: a gated `build` panel (claude code: ticket › design › tests › develop › deliver, each ✓ approved) linked by a dashed deploy line to a `run` flow (airflow on mwaa: api/databases/cloud storage → bronze.listings → silver.listings → gold → s3→bi/postgres/ml/ai apps), animated with SMIL. All animated elements carry `class="flow"` and are hidden by an embedded `prefers-reduced-motion` style — keep new animation behind that class, subtle and slow (~3s cycles).
+- **`assets/stack.svg`** — `SELECT context, tools FROM stack` card: brand-coloured icon tiles (paths embedded from the `simple-icons` npm package v13, no external requests) grouped by Current work / Warehouse & ELT / AI & tools, plus text lines for earlier roles and side projects. Brand colours that vanish on the dark tile are lightened (AWS → `#FF9900`, Python → `#FFD43B`, PostgreSQL, Airflow, Jira → lighter blues).
 - **`assets/impact.svg`** — `SELECT figure, context FROM impact;` styled as a SQL result set.
 - **`assets/career.svg`** — `git log --graph` timeline (Shufersal → UMI → NICE → Yad2/HEAD).
 - **`assets/project-card-terminal.svg`** — hand-authored Featured Project card in the same terminal style. Used instead of the github-readme-stats "pin" API on purpose (that host is down) — keep project cards hand-authored and local.
+- **Cache:** GitHub caches README images by URL. When an SVG changes a lot and the profile still shows the old one, rename the file (as done for `hero-terminal.svg`).
 - **One theme for both GitHub modes** — assets ship dark only, as plain `<img>` tags. Don't add per-theme variants or `prefers-color-scheme` sources unless asked.
 - SVG text uses font stacks (`'JetBrains Mono', SFMono-Regular, Consolas, monospace` and `'Schibsted Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif`); fonts aren't embedded, so don't place elements that depend on exact text width.
 
@@ -41,11 +43,11 @@ Every visual element uses the CV site's palette (switched from the earlier navy 
 
 - Background `#171C26`, top bar `#12161F`, border `#2F3747`, row dividers `#232A39`, connectors `#465268`
 - Text `#EDF0F5` (headings), `#D6DEEB` / `#BAC2CF` (body), `#919BAC` / `#5D687B` (muted)
-- Accents: prompt green `#ADDB67`, yellow `#F0C24B` (figures, gold, HEAD, primary badge), teal `#7FDBCA`, blue `#82AAFF` (SQL keywords, stack icons), bronze `#C8935A`
+- Accents: prompt green `#ADDB67`, yellow `#F0C24B` (figures, gold, HEAD, primary badge), teal `#7FDBCA` (sources), blue `#82AAFF` (SQL keywords), bronze `#C8935A`, purple `#C792EA` (build/AI), orange `#F78C6C` (run)
 - Cards radius 18, 1.5px `#2F3747` stroke
 - Badges: shields `for-the-badge`; website badge `F0C24B` with logoColor `171C26`, others `232A39` with logoColor `EDF0F5`
 - There is deliberately NO GitHub stats/streak/graph section. The owner's real work lives in private employer repos, so public counts read as low activity. (The github-readme-stats public instance is also dead.) Do not re-add stats, streak, activity-graph, or calendar cards unless the owner asks.
-- Stack icons: uniform 44×44 monochrome Iconify `simple-icons`, all `?color=%2382AAFF` (mid-tone, readable on light and dark GitHub). Keep them one color and same size; don't reintroduce text badges there.
+- Stack icons live inside `assets/stack.svg` as 56×56 dark tiles (`#1F2533`, `#2F3747` stroke, radius 12) with brand-coloured logos — the only place brand colours are allowed. Don't go back to Iconify `<img>` rows or text badges.
 
 A change that adds any card, chip, or badge outside this palette is wrong even if it renders.
 

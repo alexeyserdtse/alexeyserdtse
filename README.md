@@ -26,34 +26,7 @@ I'm a **Data Engineer** with 7 years in data, building production pipelines on *
 
 ## Stack
 
-<div align="center">
-
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/apachespark.svg?color=%2382AAFF" alt="PySpark"/>&emsp;
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/databricks.svg?color=%2382AAFF" alt="Databricks"/>&emsp;
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/python.svg?color=%2382AAFF" alt="Python"/>&emsp;
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/postgresql.svg?color=%2382AAFF" alt="SQL / PostgreSQL"/>&emsp;
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/apacheairflow.svg?color=%2382AAFF" alt="Apache Airflow"/>&emsp;
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/amazonwebservices.svg?color=%2382AAFF" alt="AWS"/>&emsp;
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/snowflake.svg?color=%2382AAFF" alt="Snowflake"/>&emsp;
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/dbt.svg?color=%2382AAFF" alt="dbt"/>&emsp;
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/git.svg?color=%2382AAFF" alt="Git"/>&emsp;
-<img width="44" height="44" src="https://api.iconify.design/simple-icons/claude.svg?color=%2382AAFF" alt="Claude Code"/>
-
-</div>
-
-```text
-context            tools
-─────────────────  ──────────────────────────────────────────────────────────────
-Current work       PySpark · Databricks · Delta Lake · Unity Catalog · Python · SQL
-  (Yad2, daily)    Airflow (Amazon MWAA) · AWS (S3, Glue, Secrets Manager) · PostgreSQL
-Warehouse & ELT    Snowflake · dbt · Fivetran · Oracle · SSIS
-  (NICE, 3.5 yrs)
-AI tooling         Claude Code
-Earlier roles      SQL Server (T-SQL) · Teradata · SAP BusinessObjects · MicroStrategy · Power BI
-Personal projects  Docker · Apache Iceberg · Great Expectations · Databricks Asset Bundles
-Tools              Git · Jira
-(6 rows)
-```
+<img src="./assets/stack.svg" alt="Current work at Yad2: PySpark, Databricks, Python, PostgreSQL, Airflow, AWS, Delta Lake, Unity Catalog · Warehouse and ELT at NICE: Snowflake, dbt, Fivetran, Oracle, SSIS · AI and tools: Claude Code, Git, Jira" width="100%"/>
 
 <sub><code>$ SELECT figure, context FROM impact;</code></sub>
 

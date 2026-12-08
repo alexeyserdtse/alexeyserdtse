@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-label="Alexey Serdtse — Data Engineer | AI-Assisted Development | Databricks · PySpark · AWS · Airflow · Snowflake">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-label="Alexey Serdtse — Data Engineer | AI-Assisted Development | Databricks · PySpark · AWS · Airflow · Snowflake">
   <style>
     @media (prefers-reduced-motion: reduce) { .flow { display: none; } }
     .mono { font-family: 'JetBrains Mono', SFMono-Regular, ui-monospace, Consolas, monospace; }
@@ -6,71 +6,122 @@
   </style>
 
   <!-- terminal window -->
-  <rect x="0.75" y="0.75" width="998.5" height="298.5" rx="18" fill="#171C26" stroke="#2F3747" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="998.5" height="338.5" rx="18" fill="#171C26" stroke="#2F3747" stroke-width="1.5"/>
   <path d="M0.75 42 V18.75 A18 18 0 0 1 18.75 0.75 H981.25 A18 18 0 0 1 999.25 18.75 V42 Z" fill="#12161F"/>
   <line x1="1" y1="42" x2="999" y2="42" stroke="#2F3747" stroke-width="1"/>
-
-  <!-- top bar: prompt + nav -->
   <text x="28" y="26" class="mono" font-size="13" fill="#EDF0F5">alexey<tspan fill="#5D687B">@</tspan><tspan fill="#7FDBCA">lakehouse</tspan><tspan fill="#5D687B">:~$</tspan></text>
   <text x="972" y="26" xml:space="preserve" class="mono" font-size="12" fill="#919BAC" text-anchor="end">./about  ./experience  ./work  ./ai  ./stack  ./contact</text>
 
-  <!-- status line -->
+  <!-- left: identity -->
   <circle cx="33" cy="66" r="3.5" fill="#ADDB67"/>
-  <text x="44" y="70" class="mono" font-size="12" fill="#919BAC">Israel (UTC+2)<tspan dx="24">uptime: <tspan fill="#D6DEEB">7 years in data</tspan></tspan><tspan dx="24">current: <tspan fill="#D6DEEB">Data Engineer at Yad2</tspan></tspan></text>
-
-  <!-- whoami -->
+  <text x="44" y="70" class="mono" font-size="12" fill="#919BAC">Israel (UTC+2)<tspan dx="20">uptime: <tspan fill="#D6DEEB">7 years in data</tspan></tspan></text>
   <text x="28" y="112" class="mono" font-size="14" fill="#ADDB67">$ <tspan fill="#BAC2CF">whoami</tspan></text>
   <text x="26" y="170" class="sans" font-size="56" font-weight="800" letter-spacing="-1.5" fill="#EDF0F5">Alexey Serdtse</text>
-
-  <!-- role -->
-  <text x="28" y="212" class="mono" font-size="14" fill="#ADDB67">$ <tspan fill="#BAC2CF">cat role.txt</tspan></text>
+  <text x="28" y="212" class="mono" font-size="14" fill="#ADDB67">$ <tspan fill="#BAC2CF">cat headline.txt</tspan></text>
   <text x="28" y="240" class="sans" font-size="18" fill="#EDF0F5" font-weight="700">Data Engineer <tspan fill="#5D687B" font-weight="400">|</tspan> AI-Assisted Development</text>
   <text x="28" y="268" class="sans" font-size="16" fill="#BAC2CF">Databricks · PySpark · AWS · Airflow · Snowflake</text>
+  <text x="28" y="310" class="mono" font-size="13" fill="#ADDB67">$ <tspan fill="#BAC2CF">echo $CURRENT</tspan> <tspan fill="#5D687B">→</tspan> <tspan fill="#F0C24B">Data Engineer at Yad2</tspan></text>
 
-  <!-- medallion motif: sources → bronze → silver → gold -->
-  <g fill="none" stroke="#465268" stroke-width="2" stroke-linecap="round">
-    <path id="s1" d="M712 108 C 742 108, 752 150, 780 150"/>
-    <path id="s2" d="M712 192 C 742 192, 752 150, 780 150"/>
-    <path id="b2s" d="M800 150 H 852"/>
-    <path id="s2g" d="M872 150 H 924"/>
-  </g>
-  <g class="mono" font-size="10.5" text-anchor="middle">
-    <rect x="652" y="96" width="60" height="24" rx="6" fill="#1D3B53" stroke="#7FDBCA" stroke-opacity="0.6"/>
-    <text x="682" y="112" fill="#7FDBCA">api</text>
-    <rect x="652" y="180" width="60" height="24" rx="6" fill="#1D3B53" stroke="#7FDBCA" stroke-opacity="0.6"/>
-    <text x="682" y="196" fill="#7FDBCA">postgres</text>
-  </g>
-  <circle cx="790" cy="150" r="10" fill="#171C26" stroke="#C8935A" stroke-width="2.5"/>
-  <circle cx="862" cy="150" r="10" fill="#171C26" stroke="#BAC2CF" stroke-width="2.5"/>
-  <circle cx="934" cy="150" r="10" fill="#F0C24B" stroke="#F0C24B" stroke-width="2.5"/>
-  <g class="mono" font-size="10.5" fill="#919BAC" text-anchor="middle">
-    <text x="790" y="182">bronze</text>
-    <text x="862" y="182">silver</text>
-    <text x="934" y="182" fill="#F0C24B">gold</text>
-  </g>
-  <text x="862" y="226" class="mono" font-size="10.5" fill="#5D687B" text-anchor="middle">delta lake · unity catalog</text>
+  <!-- right: build → run flow -->
+  <path id="k0" d="M936.0 267 C 936.0 285, 790.0 278, 790.0 296" fill="none" stroke="#465268" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="k1" d="M936.0 267 C 936.0 285, 851.0 278, 851.0 296" fill="none" stroke="#465268" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="k2" d="M936.0 267 C 936.0 285, 900.0 278, 900.0 296" fill="none" stroke="#465268" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="k3" d="M936.0 267 C 936.0 285, 946.0 278, 946.0 296" fill="none" stroke="#465268" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="s0" d="M632 224 C 648 224, 646 253.0, 656 253.0" fill="none" stroke="#465268" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="s1" d="M632 252 C 648 252, 646 253.0, 656 253.0" fill="none" stroke="#465268" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="s2" d="M632 280 C 648 280, 646 253.0, 656 253.0" fill="none" stroke="#465268" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="b2s" d="M760 253.0 C 774 253.0, 768 256, 782 256" fill="none" stroke="#465268" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="s2g" d="M886 256 H 900" fill="none" stroke="#465268" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="dep" d="M972 104.0 H 984 V 192 H 972" fill="none" stroke="#C792EA" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <rect x="540" y="58" width="432" height="92" rx="10" fill="#12161F" stroke="#2F3747"/>
+  <circle cx="554" cy="75" r="4" fill="#C792EA"/>
+  <text x="565" y="79" class="mono" font-size="12" fill="#EDF0F5" font-weight="700">build <tspan fill="#5D687B" font-weight="400">claude code · gated</tspan></text>
+  <rect x="552" y="94" width="72" height="20" rx="5" fill="#1A1A2B" stroke="#3B3355"/><text x="588.0" y="107.6" class="mono" font-size="10.5" fill="#D6C3F0" text-anchor="middle">ticket</text>
+  <text x="588.0" y="134" class="mono" font-size="10" fill="#ADDB67" text-anchor="middle">✓ approved</text>
+  <text x="630.0" y="108" class="mono" font-size="10" fill="#5D687B" text-anchor="middle">›</text>
+  <rect x="636" y="94" width="72" height="20" rx="5" fill="#1A1A2B" stroke="#3B3355"/><text x="672.0" y="107.6" class="mono" font-size="10.5" fill="#D6C3F0" text-anchor="middle">design</text>
+  <text x="672.0" y="134" class="mono" font-size="10" fill="#ADDB67" text-anchor="middle">✓ approved</text>
+  <text x="714.0" y="108" class="mono" font-size="10" fill="#5D687B" text-anchor="middle">›</text>
+  <rect x="720" y="94" width="72" height="20" rx="5" fill="#1A1A2B" stroke="#3B3355"/><text x="756.0" y="107.6" class="mono" font-size="10.5" fill="#D6C3F0" text-anchor="middle">tests</text>
+  <text x="756.0" y="134" class="mono" font-size="10" fill="#ADDB67" text-anchor="middle">✓ approved</text>
+  <text x="798.0" y="108" class="mono" font-size="10" fill="#5D687B" text-anchor="middle">›</text>
+  <rect x="804" y="94" width="72" height="20" rx="5" fill="#1A1A2B" stroke="#3B3355"/><text x="840.0" y="107.6" class="mono" font-size="10.5" fill="#D6C3F0" text-anchor="middle">develop</text>
+  <text x="840.0" y="134" class="mono" font-size="10" fill="#ADDB67" text-anchor="middle">✓ approved</text>
+  <text x="882.0" y="108" class="mono" font-size="10" fill="#5D687B" text-anchor="middle">›</text>
+  <rect x="888" y="94" width="72" height="20" rx="5" fill="#1A1A2B" stroke="#3B3355"/><text x="924.0" y="107.6" class="mono" font-size="10.5" fill="#D6C3F0" text-anchor="middle">deliver</text>
+  <text x="924.0" y="134" class="mono" font-size="10" fill="#ADDB67" text-anchor="middle">✓ approved</text>
+  <text x="972" y="168" xml:space="preserve" class="mono" font-size="10.5" fill="#5D687B" text-anchor="end"><tspan fill="#ADDB67">✓ review</tspan>   <tspan fill="#ADDB67">✓ ci</tspan>   <tspan fill="#C792EA">→ deploy</tspan></text>
+  <circle cx="544" cy="192" r="4" fill="#F78C6C"/>
+  <text x="555" y="196" class="mono" font-size="12" fill="#EDF0F5" font-weight="700">run <tspan fill="#5D687B" font-weight="400">airflow on mwaa · daily batch</tspan></text>
+  <rect x="540" y="214" width="92" height="20" rx="5" fill="#12201F" stroke="#2E5E66"/><text x="586.0" y="227.6" class="mono" font-size="10.5" fill="#7FDBCA" text-anchor="middle">api</text>
+  <rect x="540" y="242" width="92" height="20" rx="5" fill="#12201F" stroke="#2E5E66"/><text x="586.0" y="255.6" class="mono" font-size="10.5" fill="#7FDBCA" text-anchor="middle">databases</text>
+  <rect x="540" y="270" width="92" height="20" rx="5" fill="#12201F" stroke="#2E5E66"/><text x="586.0" y="283.6" class="mono" font-size="10.5" fill="#7FDBCA" text-anchor="middle">cloud storage</text>
+  <rect x="656" y="216" width="104" height="74" rx="6" fill="#12161F" stroke="#5A4630"/>
+  <text x="664" y="231" class="mono" font-size="10" fill="#C8935A">bronze.listings</text>
+  <rect x="665" y="241" width="20" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="697" y="241" width="21" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="729" y="241" width="15" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="665" y="250" width="17" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="697" y="250" width="25" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="729" y="250" width="12" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="665" y="259" width="14" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="697" y="259" width="22" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="729" y="259" width="16" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="665" y="268" width="18" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="697" y="268" width="26" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="729" y="268" width="13" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="665" y="277" width="15" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="697" y="277" width="23" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="729" y="277" width="17" height="3" rx="1.5" fill="#2F3747"/>
+  <rect x="782" y="245" width="104" height="22" rx="5" fill="#12161F" stroke="#5D687B"/><text x="834.0" y="259.6" class="mono" font-size="10.5" fill="#D6DEEB" text-anchor="middle">silver.listings</text>
+  <rect x="900" y="245" width="72" height="22" rx="5" fill="#1F1C12" stroke="#7A6428"/><text x="936.0" y="259.6" class="mono" font-size="10.5" fill="#F0C24B" text-anchor="middle">gold</text>
+  <text x="893" y="239" class="mono" font-size="9" fill="#ADDB67" text-anchor="middle">dq ✓</text>
+  <rect x="764" y="296" width="52" height="18" rx="5" fill="#1F1C12" stroke="#7A6428"/><text x="790.0" y="308.6" class="mono" font-size="9.5" fill="#F0C24B" text-anchor="middle">s3 → bi</text>
+  <rect x="822" y="296" width="58" height="18" rx="5" fill="#1F1C12" stroke="#7A6428"/><text x="851.0" y="308.6" class="mono" font-size="9.5" fill="#F0C24B" text-anchor="middle">postgres</text>
+  <rect x="886" y="296" width="28" height="18" rx="5" fill="#1F1C12" stroke="#7A6428"/><text x="900.0" y="308.6" class="mono" font-size="9.5" fill="#F0C24B" text-anchor="middle">ml</text>
+  <rect x="920" y="296" width="52" height="18" rx="5" fill="#1F1C12" stroke="#7A6428"/><text x="946.0" y="308.6" class="mono" font-size="9.5" fill="#F0C24B" text-anchor="middle">ai apps</text>
 
   <!-- data-flow dots (hidden when prefers-reduced-motion) -->
   <g class="flow">
-    <circle r="3" fill="#ADDB67" opacity="0">
-      <animateMotion dur="3.2s" begin="0s" repeatCount="indefinite"><mpath xlink:href="#s1"/></animateMotion>
-      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="0s" repeatCount="indefinite"/>
+    <circle r="2.6" fill="#F0C24B" opacity="0">
+      <animateMotion dur="3.0s" begin="0.0s" repeatCount="indefinite"><mpath xlink:href="#k0"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.0s" begin="0.0s" repeatCount="indefinite"/>
     </circle>
-    <circle r="3" fill="#ADDB67" opacity="0">
-      <animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath xlink:href="#s2"/></animateMotion>
-      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="1.6s" repeatCount="indefinite"/>
+    <circle r="2.6" fill="#F0C24B" opacity="0">
+      <animateMotion dur="3.0s" begin="0.4s" repeatCount="indefinite"><mpath xlink:href="#k1"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.0s" begin="0.4s" repeatCount="indefinite"/>
     </circle>
-    <circle r="3" fill="#D6DEEB" opacity="0">
-      <animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite"><mpath xlink:href="#b2s"/></animateMotion>
-      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="0.8s" repeatCount="indefinite"/>
+    <circle r="2.6" fill="#F0C24B" opacity="0">
+      <animateMotion dur="3.0s" begin="0.8s" repeatCount="indefinite"><mpath xlink:href="#k2"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.0s" begin="0.8s" repeatCount="indefinite"/>
     </circle>
-    <circle r="3" fill="#F0C24B" opacity="0">
-      <animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite"><mpath xlink:href="#s2g"/></animateMotion>
-      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="2.4s" repeatCount="indefinite"/>
+    <circle r="2.6" fill="#F0C24B" opacity="0">
+      <animateMotion dur="3.0s" begin="1.2000000000000002s" repeatCount="indefinite"><mpath xlink:href="#k3"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.0s" begin="1.2000000000000002s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="934" cy="150" r="10" fill="none" stroke="#F0C24B" stroke-width="2">
-      <animate attributeName="r" values="10;17;10" dur="3.2s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="3.2s" repeatCount="indefinite"/>
+    <circle r="2.6" fill="#7FDBCA" opacity="0">
+      <animateMotion dur="3.2s" begin="0.0s" repeatCount="indefinite"><mpath xlink:href="#s0"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="0.0s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="2.6" fill="#7FDBCA" opacity="0">
+      <animateMotion dur="3.2s" begin="0.9s" repeatCount="indefinite"><mpath xlink:href="#s1"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="0.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="2.6" fill="#7FDBCA" opacity="0">
+      <animateMotion dur="3.2s" begin="1.8s" repeatCount="indefinite"><mpath xlink:href="#s2"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="2.6" fill="#D6DEEB" opacity="0">
+      <animateMotion dur="3.2s" begin="1.1s" repeatCount="indefinite"><mpath xlink:href="#b2s"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="1.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="2.6" fill="#F0C24B" opacity="0">
+      <animateMotion dur="3.2s" begin="2.0s" repeatCount="indefinite"><mpath xlink:href="#s2g"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="2.0s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="2.6" fill="#C792EA" opacity="0">
+      <animateMotion dur="3.0s" begin="0.0s" repeatCount="indefinite"><mpath xlink:href="#dep"/></animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.0s" begin="0.0s" repeatCount="indefinite"/>
     </circle>
   </g>
 </svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="190" viewBox="0 0 480 190" role="img" aria-label="hm_retail_analytics — dbt and DuckDB dimensional warehouse over 31.8M H&amp;M transactions">
+  <style>
+    .mono { font-family: 'JetBrains Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+  </style>
+  <rect x="0.5" y="0.5" width="479" height="189" rx="12" fill="#0D1117" stroke="#30363D"/>
+  <text x="20" y="34" class="mono" font-size="14" fill="#ADDB67">$ <tspan fill="#8B949E">cd ~/hm_retail_analytics</tspan></text>
+  <text x="460" y="34" class="sans" font-size="20" fill="#F0C24B" text-anchor="end">↗</text>
+  <text x="20" y="76" class="sans" font-size="28" fill="#E6EDF3" font-weight="800">hm_retail_analytics</text>
+  <text x="20" y="106" class="sans" font-size="16" fill="#C9D1D9">31.8M H&amp;M transactions as a Kimball</text>
+  <text x="20" y="128" class="sans" font-size="16" fill="#C9D1D9">star with SCD2 price history</text>
+  <text x="20" y="162" class="mono" font-size="14" fill="#7FDBCA">dbt · duckdb · airflow · sqlfluff</text>
+</svg>

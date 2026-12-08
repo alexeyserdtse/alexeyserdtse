@@ -23,31 +23,28 @@ npx lychee --no-progress \
   '**/*.md'
 ```
 
-CI (`.github/workflows/ci.yml`) runs markdownlint + lychee on every push/PR to `master`. The lint config disables `MD013` (line length), `MD033` (inline HTML — required, the README leans heavily on `<div align="center">`, `<img>`, and `<picture>`), and `MD041` (first-line heading — the README opens with an HTML banner).
+CI (`.github/workflows/ci.yml`) runs markdownlint + lychee on every push/PR to `master`. The lint config disables `MD013` (line length), `MD033` (inline HTML — required, the README leans heavily on `<div align="center">`, `<picture>` and `<img>`), and `MD041` (first-line heading — the README opens with an HTML banner).
 
 ## Architecture & moving parts
 
 - **`README.md`** — single deliverable. Hand-authored HTML+Markdown mirroring the owner's CV site **alexeyserdtse.com** (terminal style). Order: hero → About → Stack → Impact → Experience → How I work with AI → Projects → Education → contact. Each section opens with a shell-command caption (`<sub><code>$ cat about.md</code></sub>`) above the heading, like the site. Text follows the owner's LinkedIn and site — keep them in sync, title is "Data Engineer", no phone number, never say he is job hunting. Don't reorder without asking.
-- **`assets/hero-terminal.svg`** — terminal-window banner: prompt bar `alexey@lakehouse:~$`, `$ whoami` name, the LinkedIn headline (`Data Engineer | AI-Assisted Development` / `Databricks · PySpark · AWS · Airflow · Snowflake`), and on the right the site's hero diagram: a gated `build` panel (claude code: ticket › design › tests › develop › deliver, each ✓ approved) linked by a dashed deploy line to a `run` flow (airflow on mwaa: api/databases/cloud storage → bronze.listings → silver.listings → gold → s3→bi/postgres/ml/ai apps), animated with SMIL. All animated elements carry `class="flow"` and are hidden by an embedded `prefers-reduced-motion` style — keep new animation behind that class, subtle and slow (~3s cycles).
-- **`assets/stack.svg`** — `SELECT context, tools FROM stack` card: brand-coloured icon tiles (paths embedded from the `simple-icons` npm package v13, no external requests) grouped by Current work / Warehouse & ELT / AI & tools, plus text lines for earlier roles and side projects. Brand colours that vanish on the dark tile are lightened (AWS → `#FF9900`, Python → `#FFD43B`, PostgreSQL, Airflow, Jira → lighter blues).
-- **`assets/impact.svg`** — `SELECT figure, context FROM impact;` styled as a SQL result set.
-- **`assets/career.svg`** — `git log --graph` timeline (Shufersal → UMI → NICE → Yad2/HEAD).
-- **`assets/project-card-terminal.svg`** — hand-authored Featured Project card in the same terminal style. Used instead of the github-readme-stats "pin" API on purpose (that host is down) — keep project cards hand-authored and local.
-- **Cache:** GitHub caches README images by URL. When an SVG changes a lot and the profile still shows the old one, rename the file (as done for `hero-terminal.svg`).
-- **One theme for both GitHub modes** — assets ship dark only, as plain `<img>` tags. Don't add per-theme variants or `prefers-color-scheme` sources unless asked.
-- SVG text uses font stacks (`'JetBrains Mono', SFMono-Regular, Consolas, monospace` and `'Schibsted Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif`); fonts aren't embedded, so don't place elements that depend on exact text width.
+- **`assets/*.svg` are generated — never hand-edit them.** `tools/build_assets.py` writes every image in four variants: `<name>-dark.svg`, `<name>-light.svg` (desktop, 830 px wide = GitHub's README column, so 1:1 and readable) and `<name>-dark-mobile.svg`, `<name>-light-mobile.svg` (480 px, stacked layout for phones). Names: `hero`, `stack`, `impact`, `career`, `project`. Change content or layout in the script, then run `python3 tools/build_assets.py` and commit the outputs. Icon paths come from `tools/icons.json` (simple-icons v13, CC0), so no image makes external requests.
+- **README embeds each image as a `<picture>`** with sources in this order: `(max-width: 600px) and (prefers-color-scheme: dark)` → mobile dark, `(max-width: 600px)` → mobile light, `(prefers-color-scheme: dark)` → desktop dark, `<img>` → desktop light. Keep that order (first match wins) and keep the `alt` text on the `<img>`.
+- **Images:** `hero` (terminal banner: `$ whoami` name, LinkedIn headline, `$ echo $CURRENT`; on the right a gated `build` panel — claude code: ticket/design/tests/develop/deliver — linked by a dashed line to a `run` flow — airflow on mwaa: api/postgres/s3 → bronze → silver → gold → bi/ml/ai apps); `stack` (`SELECT context, tools FROM stack`, brand-coloured icon tiles by Current work / Warehouse & ELT / AI & tools); `impact` (four figure cards); `career` (`git log --graph` timeline, vertical on mobile, HEAD = Yad2); `project` (hm_retail_analytics card, also wrapped in a link).
+- **Animation:** SMIL dots/pulses only inside `<g class="flow">`, hidden by the embedded `prefers-reduced-motion` style; keep it subtle (~3s cycles).
+- **Cache:** GitHub caches README images by URL. If a changed image keeps showing the old version, rename the file.
+- **Readability floor:** desktop text ≥ 11.5 px, mobile ≥ 13 px (body ≥ 14). Fonts aren't embedded (system stacks), so leave slack after text instead of fitting elements to exact text widths.
 
-## The one rule that matters: cohesive palette
+## The one rule that matters: GitHub-native palette
 
-Every visual element uses the CV site's palette (switched from the earlier navy theme in Dec 2026 at the owner's request). Do not introduce another theme:
+Surfaces use GitHub's Primer colours so the cards blend into the page in either theme; accents come from the CV site (alexeyserdtse.com), darkened for light mode. All tokens live in `THEMES` in `tools/build_assets.py` — add colours there, never inline:
 
-- Background `#171C26`, top bar `#12161F`, border `#2F3747`, row dividers `#232A39`, connectors `#465268`
-- Text `#EDF0F5` (headings), `#D6DEEB` / `#BAC2CF` (body), `#919BAC` / `#5D687B` (muted)
-- Accents: prompt green `#ADDB67`, yellow `#F0C24B` (figures, gold, HEAD, primary badge), teal `#7FDBCA` (sources), blue `#82AAFF` (SQL keywords), bronze `#C8935A`, purple `#C792EA` (build/AI), orange `#F78C6C` (run)
-- Cards radius 18, 1.5px `#2F3747` stroke
+- Dark: bg `#0D1117`, panel `#161B22`, border `#30363D`, divider `#21262D`, text `#E6EDF3` / `#C9D1D9`, muted `#8B949E`; accents green `#ADDB67`, yellow `#F0C24B`, teal `#7FDBCA`, blue `#82AAFF`, purple `#C792EA`, orange `#F78C6C`, bronze `#C8935A`
+- Light: bg `#FFFFFF`, panel `#F6F8FA`, border `#D0D7DE`, divider `#EAEEF2`, text `#1F2328` / `#31373D`, muted `#59636E`; accents green `#1A7F37`, yellow `#9A6700`, teal `#0E7C6B`, blue `#0969DA`, purple `#8250DF`, orange `#BC4C00`, bronze `#9A6230`
+- Roles: green = shell prompt / ✓, yellow = figures, gold, HEAD, current role; teal = sources; blue = SQL keywords; purple = build/AI; orange = run
+- Cards: radius 12, 1 px border. Brand colours appear only on the stack icons (per-theme overrides in `icon_override` where the brand tone vanishes on the tile)
 - Badges: shields `for-the-badge`; website badge `F0C24B` with logoColor `171C26`, others `232A39` with logoColor `EDF0F5`
 - There is deliberately NO GitHub stats/streak/graph section. The owner's real work lives in private employer repos, so public counts read as low activity. (The github-readme-stats public instance is also dead.) Do not re-add stats, streak, activity-graph, or calendar cards unless the owner asks.
-- Stack icons live inside `assets/stack.svg` as 56×56 dark tiles (`#1F2533`, `#2F3747` stroke, radius 12) with brand-coloured logos — the only place brand colours are allowed. Don't go back to Iconify `<img>` rows or text badges.
 
 A change that adds any card, chip, or badge outside this palette is wrong even if it renders.
 

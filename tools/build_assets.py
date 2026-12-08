@@ -202,7 +202,16 @@ def pipeline(x0, y0, width, t):
     run_cx, run_cy = x0 + 5, ry - 5
     p.append(f'  <circle cx="{run_cx}" cy="{run_cy}" r="4.5" fill="{t["orange"]}"/>')
     p.append(text(x0 + 17, ry, f'run <tspan fill="{t["muted"]}" font-weight="400">· airflow on mwaa</tspan>', t, 13, "text", "mono", 700))
-    p.append(text(x0 + width, ry, f'<tspan fill="{t["green"]}">pr ✓ ci ✓</tspan> → deploy', t, 11.5, "purple", "mono", anchor="end"))
+    # release steps light up in order once the agents finish: pr → ✓ → ci → ✓ → deploy
+    def step(label, lit, at):
+        kts = _kt(0, at, at + 0.01, 0.95, 1)
+        return (f'<tspan fill="{t["faint"]}">{label}<animate attributeName="fill" '
+                f'values="{t["faint"]};{t["faint"]};{lit};{lit};{t["faint"]}" keyTimes="{kts}" '
+                f'dur="{T_CYCLE}s" repeatCount="indefinite"/></tspan>')
+    rel = [("pr", t["body"], 0.01), (" ✓", t["green"], 0.03), (" · ci", t["body"], 0.045),
+           (" ✓", t["green"], 0.065), (" → deploy", t["purple"], 0.085)]
+    label = "".join(step(lab, col, pb_end + off) for lab, col, off in rel)
+    p.append(f'  <text x="{x0 + width}" y="{ry}" class="mono" font-size="11.5" font-weight="700" text-anchor="end">{label}</text>')
 
     # ---- deploy link: deliver chip → run dot
     dx = stage_x[4] + sw / 2
@@ -210,7 +219,7 @@ def pipeline(x0, y0, width, t):
     dep = (f"M{dx:.1f} {sy + 24} V {lane - 8} Q {dx:.1f} {lane}, {dx - 8:.1f} {lane} "
            f"H {run_cx + 8} Q {run_cx} {lane}, {run_cx} {lane + 8} V {run_cy - 5}")
     lines.append(f'  <path id="dep" d="{dep}" fill="none" stroke="{t["purple"]}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="3 4"/>')
-    d_a, d_b = pb_end + 0.02, pb_end + 0.17
+    d_a, d_b = pb_end + 0.095, pb_end + 0.235
     anim.append(packet("dep", t["purple"], d_a, d_b, r=3.5, halo=True))
     anim.append(pulse(run_cx, run_cy, 4.5, 14, t["orange"], d_b, d_b + 0.1))
 

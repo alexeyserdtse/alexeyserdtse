@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero.svg" alt="Alexey Serdtse — Data Engineer. PySpark, Databricks, Delta Lake, AWS" width="100%"/>
+<img src="./assets/hero-terminal.svg" alt="Alexey Serdtse — Data Engineer | AI-Assisted Development | Databricks · PySpark · AWS · Airflow · Snowflake" width="100%"/>
 
 <br/>
 
@@ -65,11 +65,11 @@ Tools              Git · Jira
 
 ## Experience
 
-<img src="./assets/career.svg" alt="2019 Shufersal, data analyst → 2021 UMI, BI/ETL developer → 2022 NICE, data engineer → 2026 Yad2, data engineer" width="100%"/>
+<img src="./assets/career.svg" alt="2019 Data Analyst at Shufersal → 2021 BI/ETL Developer at UMI → 2022 Data Engineer at NICE → 2026 Data Engineer at Yad2" width="100%"/>
 
-### Data Engineer · NAYA Technologies (part of EPAM), placed at Yad2
+### Data Engineer | Yad2 via Outstaff
 
-<sub>Feb 2026 – present · Petah Tikva, Israel</sub>
+<sub>NAYA Technologies (part of EPAM Systems, Inc.) · Feb 2026 – present · Petah Tikva, Israel · Hybrid</sub>
 
 Data Engineer on a team of five engineers and a tech lead building the lakehouse behind Yad2, Israel's largest classifieds marketplace.
 
@@ -79,9 +79,9 @@ Data Engineer on a team of five engineers and a tech lead building the lakehouse
 - Implemented **SCD Type 2** history and **MERGE**-based loads; orchestrate with **Airflow on Amazon MWAA** and configure Databricks job compute.
 - **Entity resolution** — matched several thousand company names from Yad2 and external platforms to a single business key: exact match → normalization (regex, legal suffixes) → **Databricks AI functions**, built as config-driven Python classes.
 
-### Data Engineer · NAYA Technologies (part of EPAM), placed at NICE
+### Data Engineer | NICE Ltd via Outstaff
 
-<sub>Sep 2022 – Feb 2026 · Ra'anana, Israel</sub>
+<sub>NAYA Technologies (part of EPAM Systems, Inc.) · Sep 2022 – Feb 2026 · Ra'anana, Israel</sub>
 
 Data Engineer on a team of six responsible for the back end of NICE's data warehouse — from the legacy stack through the move to Snowflake, dbt, Airflow and Fivetran.
 
@@ -90,19 +90,21 @@ Data Engineer on a team of six responsible for the back end of NICE's data wareh
 - **Pipelines & dbt** — dozens of pipelines from APIs, SharePoint, Oracle, GitHub and Greenhouse; reworked a slow **dbt** project from **30+ to 6 minutes**; reusable Python classes and Airflow patterns adopted by the team; managed **Fivetran** connectors; mentored new engineers.
 
 <details>
-<summary><b>Earlier roles</b> — BI/ETL Developer at UMI (2021–2022) · Data Analyst at Shufersal (2019–2021)</summary>
+<summary><b>Earlier roles</b> — BI/ETL Developer | UMI via Datacube · Data Analyst | Shufersal via BILeader · Analyst | Civil Service Commission</summary>
 
 <br/>
 
-**BI/ETL Developer · Datacube, placed at UMI (Universal Motors Israel)** — Nov 2021 – Aug 2022
+**BI/ETL Developer | UMI via Datacube** — Datacube · Nov 2021 – Aug 2022 · Lod, Israel
 
 - Built **SSIS** and **SQL Server** ETL pipelines processing millions of rows from ERP systems, flat files and APIs; rewrote legacy jobs for speed and accuracy.
 - Reconstructed undocumented business logic from the old DWH while building the new one; **SAP BusinessObjects** reports for VPs and department heads.
 
-**Data Analyst · BILeader, placed at Shufersal** — Sep 2019 – Oct 2021
+**Data Analyst | Shufersal via BILeader** — BILeader · Sep 2019 – Oct 2021 · Rishon LeZion, Israel
 
 - **SQL on Teradata** for analytical reports and data validation; dashboards in **MicroStrategy** and **Power BI**.
 - **Python** (pandas, NumPy) for ETL, data processing and heavy calculations.
+
+**Analyst | Civil Service Commission** — Oct 2017 – Aug 2018 · Jerusalem, Israel
 
 </details>
 
@@ -124,7 +126,7 @@ ticket → facts → design → tests → develop → qa → deliver
 
 <div align="center">
   <a href="https://github.com/alexeyserdtse/hm_retail_analytics">
-    <img src="./assets/project-card.svg" alt="hm_retail_analytics — a dbt + DuckDB dimensional warehouse over 31.8M H&M transactions, modeled as a Kimball star with SCD2 price history and orchestrated by Airflow" width="90%"/>
+    <img src="./assets/project-card-terminal.svg" alt="hm_retail_analytics — a dbt + DuckDB dimensional warehouse over 31.8M H&M transactions, modeled as a Kimball star with SCD2 price history and orchestrated by Airflow" width="90%"/>
   </a>
 </div>
 

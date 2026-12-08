@@ -28,10 +28,10 @@ CI (`.github/workflows/ci.yml`) runs markdownlint + lychee on every push/PR to `
 ## Architecture & moving parts
 
 - **`README.md`** — single deliverable. Hand-authored HTML+Markdown mirroring the owner's CV site **alexeyserdtse.com** (terminal style). Order: hero → About → Stack → Impact → Experience → How I work with AI → Projects → Education → contact. Each section opens with a shell-command caption (`<sub><code>$ cat about.md</code></sub>`) above the heading, like the site. Text follows the owner's LinkedIn and site — keep them in sync, title is "Data Engineer", no phone number, never say he is job hunting. Don't reorder without asking.
-- **`assets/hero.svg`** — hand-authored terminal-window banner: prompt bar `alexey@lakehouse:~$`, status line, `$ whoami` name, role, and a medallion motif (api/postgres → bronze → silver → gold) animated with SMIL. All animated elements carry `class="flow"` and are hidden by an embedded `prefers-reduced-motion` style — keep new animation behind that class, subtle and slow (~3s cycles).
+- **`assets/hero-terminal.svg`** — hand-authored terminal-window banner: prompt bar `alexey@lakehouse:~$`, status line, `$ whoami` name, role, and a medallion motif (api/postgres → bronze → silver → gold) animated with SMIL. All animated elements carry `class="flow"` and are hidden by an embedded `prefers-reduced-motion` style — keep new animation behind that class, subtle and slow (~3s cycles).
 - **`assets/impact.svg`** — `SELECT figure, context FROM impact;` styled as a SQL result set.
 - **`assets/career.svg`** — `git log --graph` timeline (Shufersal → UMI → NICE → Yad2/HEAD).
-- **`assets/project-card.svg`** — hand-authored Featured Project card in the same terminal style. Used instead of the github-readme-stats "pin" API on purpose (that host is down) — keep project cards hand-authored and local.
+- **`assets/project-card-terminal.svg`** — hand-authored Featured Project card in the same terminal style. Used instead of the github-readme-stats "pin" API on purpose (that host is down) — keep project cards hand-authored and local.
 - **One theme for both GitHub modes** — assets ship dark only, as plain `<img>` tags. Don't add per-theme variants or `prefers-color-scheme` sources unless asked.
 - SVG text uses font stacks (`'JetBrains Mono', SFMono-Regular, Consolas, monospace` and `'Schibsted Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif`); fonts aren't embedded, so don't place elements that depend on exact text width.
 

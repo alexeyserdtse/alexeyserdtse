@@ -105,55 +105,156 @@ class Flow:
 
 
 # --------------------------------------------------------------------------- hero
+T_CYCLE = 7  # seconds for one ticket → deploy → gold cycle
+
+
+def _kt(*pts):
+    """keyTimes string, clamped into (0, 1) and strictly increasing."""
+    out, last = [], -1.0
+    for v in pts:
+        v = min(max(v, 0.0), 1.0)
+        if v <= last:
+            v = last + 0.001
+        out.append(round(v, 3))
+        last = v
+    out[0], out[-1] = 0, 1
+    return ";".join(str(v) for v in out)
+
+
+def glow(x, y, w, h, rx, color, a, b, hold=0.0):
+    """Overlay that lights up between cycle fractions a..b (optionally holds a dim 'done' state)."""
+    m = (a + b) / 2
+    vals, kts = ("0;0;1;{h};{h};0".format(h=hold), _kt(0, a, m, b, 0.95, 1))
+    return (f'    <rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{color}" fill-opacity="0.22" '
+            f'stroke="{color}" stroke-width="2" opacity="0">\n'
+            f'      <animate attributeName="opacity" values="{vals}" keyTimes="{kts}" dur="{T_CYCLE}s" repeatCount="indefinite"/>\n'
+            f'    </rect>')
+
+
+def pulse(cx, cy, r0, r1, color, a, b):
+    """Ring that fires once at cycle fraction a and fades out by b."""
+    kts = _kt(0, a, a + 0.005, b, 1)
+    return (f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r0}" fill="none" stroke="{color}" stroke-width="2" opacity="0">\n'
+            f'      <animate attributeName="r" values="{r0};{r0};{r0};{r1};{r1}" keyTimes="{kts}" dur="{T_CYCLE}s" repeatCount="indefinite"/>\n'
+            f'      <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="{kts}" dur="{T_CYCLE}s" repeatCount="indefinite"/>\n'
+            f'    </circle>')
+
+
+def rect_pulse(x, y, w, h, rx, grow, color, a, b):
+    """Rounded-rect outline that expands by `grow` px from cycle fraction a to b."""
+    kts = _kt(0, a, a + 0.005, b, 1)
+    an = lambda attr, v0, v1: (f'<animate attributeName="{attr}" values="{v0:.1f};{v0:.1f};{v0:.1f};{v1:.1f};{v1:.1f}" '
+                               f'keyTimes="{kts}" dur="{T_CYCLE}s" repeatCount="indefinite"/>')
+    return (f'    <rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="none" stroke="{color}" stroke-width="2" opacity="0">'
+            + an("x", x, x - grow) + an("y", y, y - grow) + an("width", w, w + 2 * grow) + an("height", h, h + 2 * grow)
+            + f'<animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="{kts}" dur="{T_CYCLE}s" repeatCount="indefinite"/></rect>')
+
+
+def packet(pid, color, a, b, r=3, halo=False):
+    """Dot that travels along path #pid only during cycle fractions a..b."""
+    kts = _kt(0, a, b, 1)
+    okts = _kt(0, a, a + 0.01, b - 0.01, b, 1)
+    motion = (f'<animateMotion dur="{T_CYCLE}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="{kts}">'
+              f'<mpath xlink:href="#{pid}"/></animateMotion>')
+    fade = f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{okts}" dur="{T_CYCLE}s" repeatCount="indefinite"/>'
+    out = []
+    if halo:
+        out.append(f'    <circle r="{r * 2.6}" fill="{color}" fill-opacity="0.25" opacity="0">{motion}{fade}</circle>')
+    out.append(f'    <circle r="{r}" fill="{color}" opacity="0">{motion}{fade}</circle>')
+    return "\n".join(out)
+
+
 def pipeline(x0, y0, width, t):
-    """build (gated) panel above a run flow: sources → bronze → silver → gold → consumers."""
-    p, f = [], Flow(t)
-    # build panel
-    p.append(f'  <rect x="{x0}" y="{y0}" width="{width}" height="70" rx="8" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+    """Agent build panel → deploy → run flow, animated as one timed cycle:
+    stages light up ticket..deliver, a deploy packet travels into Airflow,
+    then data moves sources → bronze → silver → gold → consumers."""
+    p, lines, anim = [], [], []
+    conn = lambda pid, d: lines.append(f'  <path id="{pid}" d="{d}" fill="none" stroke="{t["conn"]}" stroke-width="1.6" stroke-linecap="round"/>')
+
+    # ---- build panel
+    ph = 74
+    p.append(f'  <rect x="{x0}" y="{y0}" width="{width}" height="{ph}" rx="8" fill="{t["panel"]}" stroke="{t["border"]}"/>')
     p.append(f'  <circle cx="{x0 + 14}" cy="{y0 + 17}" r="4.5" fill="{t["purple"]}"/>')
-    p.append(text(x0 + 26, y0 + 22, f'build <tspan fill="{t["muted"]}" font-weight="400">· claude code</tspan>', t, 13, "text", "mono", 700))
+    p.append(text(x0 + 26, y0 + 22, f'build <tspan fill="{t["muted"]}" font-weight="400">· claude code agents</tspan>', t, 13, "text", "mono", 700))
     p.append(text(x0 + width - 12, y0 + 22, "✓ gated", t, 12, "green", "mono", anchor="end"))
     stages = ["ticket", "design", "tests", "develop", "deliver"]
     gap = 8
     sw = (width - 24 - gap * 4) / 5
+    sy = y0 + 34
+    s_start, s_len = 0.02, 0.07
+    stage_x = []
     for i, s in enumerate(stages):
-        p.append(chip(round(x0 + 12 + i * (sw + gap), 1), y0 + 34, round(sw, 1), s, t, "purple", 24, 11.5))
-    # run section
-    ry = y0 + 100
-    p.append(f'  <circle cx="{x0 + 5}" cy="{ry - 5}" r="4.5" fill="{t["orange"]}"/>')
+        x = x0 + 12 + i * (sw + gap)
+        stage_x.append(x)
+        p.append(chip(round(x, 1), sy, round(sw, 1), s, t, "purple", 24, 11.5))
+        a = s_start + i * s_len
+        anim.append(glow(x, sy, sw, 24, 6, t["purple"], a, a + s_len * 1.6, hold=0.35))
+    # progress bar of the agent run
+    bar_y = y0 + ph - 8
+    p.append(f'  <rect x="{x0 + 12}" y="{bar_y}" width="{width - 24}" height="2" rx="1" fill="{t["divider"]}"/>')
+    pb_end = s_start + 5 * s_len
+    anim.append(f'    <rect x="{x0 + 12}" y="{bar_y}" width="0" height="2" rx="1" fill="{t["purple"]}">\n'
+                f'      <animate attributeName="width" values="0;0;{width - 24};{width - 24};0" keyTimes="{_kt(0, s_start, pb_end, 0.95, 1)}" dur="{T_CYCLE}s" repeatCount="indefinite"/>\n'
+                f'    </rect>')
+
+    # ---- run header
+    ry = y0 + ph + 44
+    run_cx, run_cy = x0 + 5, ry - 5
+    p.append(f'  <circle cx="{run_cx}" cy="{run_cy}" r="4.5" fill="{t["orange"]}"/>')
     p.append(text(x0 + 17, ry, f'run <tspan fill="{t["muted"]}" font-weight="400">· airflow on mwaa</tspan>', t, 13, "text", "mono", 700))
-    f.add(f"M{x0 + width - 40} {y0 + 70} V {ry - 18}", t["purple"], 0, 2.4, dashed=True)
-    # nodes
+    p.append(text(x0 + width, ry, f'<tspan fill="{t["green"]}">pr ✓ ci ✓</tspan> → deploy', t, 11.5, "purple", "mono", anchor="end"))
+
+    # ---- deploy link: deliver chip → run dot
+    dx = stage_x[4] + sw / 2
+    lane = y0 + ph + 16
+    dep = (f"M{dx:.1f} {sy + 24} V {lane - 8} Q {dx:.1f} {lane}, {dx - 8:.1f} {lane} "
+           f"H {run_cx + 8} Q {run_cx} {lane}, {run_cx} {lane + 8} V {run_cy - 5}")
+    lines.append(f'  <path id="dep" d="{dep}" fill="none" stroke="{t["purple"]}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="3 4"/>')
+    d_a, d_b = pb_end + 0.02, pb_end + 0.17
+    anim.append(packet("dep", t["purple"], d_a, d_b, r=3.5, halo=True))
+    anim.append(pulse(run_cx, run_cy, 4.5, 14, t["orange"], d_b, d_b + 0.1))
+
+    # ---- data flow nodes
     src_w = 84
     srcs = ["api", "postgres", "s3"]
-    sy = [ry + 16, ry + 46, ry + 76]
-    for s, yy in zip(srcs, sy):
-        p.append(chip(x0, yy, src_w, s, t, "teal", 24, 12))
-    rest = width - src_w
-    node_w = (rest - 3 * 22) / 3
+    src_y = [ry + 16, ry + 46, ry + 76]
+    for s_, yy in zip(srcs, src_y):
+        p.append(chip(x0, yy, src_w, s_, t, "teal", 24, 12))
+    node_w = (width - src_w - 3 * 22) / 3
     bx = x0 + src_w + 22
     mid = ry + 58
-    labels = [("bronze", "bronze"), ("silver", "muted"), ("gold", "yellow")]
+    tones = [("bronze", "bronze", t["tint_bronze"]), ("silver", "muted", t["panel"]), ("gold", "yellow", t["tint_yellow"])]
     xs = []
-    for i, (lab, tone) in enumerate(labels):
+    for i, (lab, tone, fill) in enumerate(tones):
         nx = bx + i * (node_w + 22)
         xs.append(nx)
-        fill = {"bronze": t["tint_bronze"], "muted": t["panel"], "yellow": t["tint_yellow"]}[tone]
         p.append(f'  <rect x="{nx:.1f}" y="{mid - 15}" width="{node_w:.1f}" height="30" rx="7" fill="{fill}" stroke="{t[tone]}" stroke-opacity="0.8"/>')
         p.append(text(round(nx + node_w / 2, 1), mid + 5, lab, t, 13, tone, "mono", 700, "middle"))
-    for i, yy in enumerate(sy):
-        f.add(f"M{x0 + src_w} {yy + 12} C {bx - 10} {yy + 12}, {bx - 12} {mid}, {bx:.1f} {mid}", t["teal"], i * 0.9)
-    f.add(f"M{xs[0] + node_w:.1f} {mid} H {xs[1]:.1f}", t["body"], 1.2)
-    f.add(f"M{xs[1] + node_w:.1f} {mid} H {xs[2]:.1f}", t["yellow"], 2.0)
-    # consumers under gold
-    p.append(text(x0 + width, mid + 40, "→ bi · ml · ai apps", t, 11.5, "muted", "mono", anchor="end"))
+    for i, yy in enumerate(src_y):
+        conn(f"s{i}", f"M{x0 + src_w} {yy + 12} C {bx - 10} {yy + 12}, {bx - 12} {mid}, {bx:.1f} {mid}")
+        anim.append(packet(f"s{i}", t["teal"], d_b + 0.02 + i * 0.02, d_b + 0.12 + i * 0.02))
+    conn("b2s", f"M{xs[0] + node_w:.1f} {mid} H {xs[1]:.1f}")
+    conn("s2g", f"M{xs[1] + node_w:.1f} {mid} H {xs[2]:.1f}")
+    t_b = d_b + 0.14
+    anim.append(glow(xs[0], mid - 15, node_w, 30, 7, t["bronze"], t_b, t_b + 0.1))
+    anim.append(packet("b2s", t["body"], t_b + 0.06, t_b + 0.12))
+    t_s = t_b + 0.12
+    anim.append(glow(xs[1], mid - 15, node_w, 30, 7, t["muted"], t_s, t_s + 0.1))
+    anim.append(packet("s2g", t["yellow"], t_s + 0.06, t_s + 0.12))
+    t_g = t_s + 0.12
+    anim.append(glow(xs[2], mid - 15, node_w, 30, 7, t["yellow"], t_g, min(t_g + 0.12, 0.94)))
+    anim.append(rect_pulse(xs[2], mid - 15, node_w, 30, 7, 10, t["yellow"], t_g + 0.02, min(t_g + 0.12, 0.96)))
+
     p.append(text(round((xs[1] + node_w + xs[2]) / 2, 1), mid - 22, "dq ✓", t, 11, "green", "mono", anchor="middle"))
-    return f.lines() + "\n" + "\n".join(p) + "\n" + f.dots(), ry + 100
+    p.append(text(x0 + width, mid + 40, "→ bi · ml · ai apps", t, 11.5, "muted", "mono", anchor="end"))
+
+    body = "\n".join(lines) + "\n" + "\n".join(p) + '\n  <g class="flow">\n' + "\n".join(anim) + "\n  </g>"
+    return body, mid + 48
 
 
 def hero(t, mobile):
     if not mobile:
-        w, h = 830, 320
+        w, h = 830, 340
         b = [f'  <path d="M0.5 38 V12.5 A12 12 0 0 1 12.5 0.5 H{w - 12.5} A12 12 0 0 1 {w - 0.5} 12.5 V38 Z" fill="{t["panel"]}"/>',
              f'  <line x1="1" y1="38" x2="{w - 1}" y2="38" stroke="{t["border"]}"/>',
              text(20, 24, f'alexey<tspan fill="{t["faint"]}">@</tspan><tspan fill="{t["teal"]}">lakehouse</tspan><tspan fill="{t["faint"]}">:~$</tspan>', t, 13, "text", "mono"),
@@ -168,7 +269,7 @@ def hero(t, mobile):
         flow, _ = pipeline(470, 58, 336, t)
         b.append(flow)
     else:
-        w, h = 480, 600
+        w, h = 480, 590
         b = [f'  <path d="M0.5 38 V12.5 A12 12 0 0 1 12.5 0.5 H{w - 12.5} A12 12 0 0 1 {w - 0.5} 12.5 V38 Z" fill="{t["panel"]}"/>',
              f'  <line x1="1" y1="38" x2="{w - 1}" y2="38" stroke="{t["border"]}"/>',
              text(20, 24, f'alexey<tspan fill="{t["faint"]}">@</tspan><tspan fill="{t["teal"]}">lakehouse</tspan><tspan fill="{t["faint"]}">:~$</tspan>', t, 14, "text", "mono"),

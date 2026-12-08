@@ -26,19 +26,19 @@
   <text x="50" y="340" class="mono" font-size="13" fill="#E6EDF3" font-weight="700">build <tspan fill="#8B949E" font-weight="400">· claude code agents</tspan></text>
   <text x="444" y="340" class="mono" font-size="12" fill="#ADDB67" text-anchor="end">✓ gated</text>
   <rect x="36.0" y="352" width="75.2" height="24" rx="6" fill="#1E1830" stroke="#C792EA" stroke-opacity="0.55"/>
-  <text x="73.6" y="368.1" class="mono" font-size="11.5" fill="#C792EA" text-anchor="middle">ticket</text>
+  <text x="73.6" y="368.3" class="mono" font-size="12" fill="#C792EA" text-anchor="middle">ticket</text>
   <rect x="119.2" y="352" width="75.2" height="24" rx="6" fill="#1E1830" stroke="#C792EA" stroke-opacity="0.55"/>
-  <text x="156.8" y="368.1" class="mono" font-size="11.5" fill="#C792EA" text-anchor="middle">design</text>
+  <text x="156.8" y="368.3" class="mono" font-size="12" fill="#C792EA" text-anchor="middle">design</text>
   <rect x="202.4" y="352" width="75.2" height="24" rx="6" fill="#1E1830" stroke="#C792EA" stroke-opacity="0.55"/>
-  <text x="240.0" y="368.1" class="mono" font-size="11.5" fill="#C792EA" text-anchor="middle">tests</text>
+  <text x="240.0" y="368.3" class="mono" font-size="12" fill="#C792EA" text-anchor="middle">tests</text>
   <rect x="285.6" y="352" width="75.2" height="24" rx="6" fill="#1E1830" stroke="#C792EA" stroke-opacity="0.55"/>
-  <text x="323.20000000000005" y="368.1" class="mono" font-size="11.5" fill="#C792EA" text-anchor="middle">develop</text>
+  <text x="323.20000000000005" y="368.3" class="mono" font-size="12" fill="#C792EA" text-anchor="middle">develop</text>
   <rect x="368.8" y="352" width="75.2" height="24" rx="6" fill="#1E1830" stroke="#C792EA" stroke-opacity="0.55"/>
-  <text x="406.40000000000003" y="368.1" class="mono" font-size="11.5" fill="#C792EA" text-anchor="middle">deliver</text>
+  <text x="406.40000000000003" y="368.3" class="mono" font-size="12" fill="#C792EA" text-anchor="middle">deliver</text>
   <rect x="36" y="384" width="408" height="2" rx="1" fill="#21262D"/>
   <circle cx="29" cy="431" r="4.5" fill="#F78C6C"/>
   <text x="41" y="436" class="mono" font-size="13" fill="#E6EDF3" font-weight="700">run <tspan fill="#8B949E" font-weight="400">· airflow on mwaa</tspan></text>
-  <text x="456" y="436" class="mono" font-size="11.5" font-weight="700" text-anchor="end"><tspan fill="#6E7681">pr<animate attributeName="fill" values="#6E7681;#6E7681;#C9D1D9;#C9D1D9;#6E7681" keyTimes="0;0.38;0.39;0.95;1" dur="7s" repeatCount="indefinite"/></tspan><tspan fill="#6E7681"> ✓<animate attributeName="fill" values="#6E7681;#6E7681;#ADDB67;#ADDB67;#6E7681" keyTimes="0;0.4;0.41;0.95;1" dur="7s" repeatCount="indefinite"/></tspan><tspan fill="#6E7681"> · ci<animate attributeName="fill" values="#6E7681;#6E7681;#C9D1D9;#C9D1D9;#6E7681" keyTimes="0;0.415;0.425;0.95;1" dur="7s" repeatCount="indefinite"/></tspan><tspan fill="#6E7681"> ✓<animate attributeName="fill" values="#6E7681;#6E7681;#ADDB67;#ADDB67;#6E7681" keyTimes="0;0.435;0.445;0.95;1" dur="7s" repeatCount="indefinite"/></tspan><tspan fill="#6E7681"> → deploy<animate attributeName="fill" values="#6E7681;#6E7681;#C792EA;#C792EA;#6E7681" keyTimes="0;0.455;0.465;0.95;1" dur="7s" repeatCount="indefinite"/></tspan></text>
+  <text x="456" y="436" class="mono" font-size="12" font-weight="700" text-anchor="end" xml:space="preserve"><tspan fill="#6E7681">pr<animate attributeName="fill" values="#6E7681;#6E7681;#C9D1D9;#C9D1D9;#6E7681" keyTimes="0;0.38;0.39;0.95;1" dur="7s" repeatCount="indefinite"/></tspan><tspan fill="#6E7681"> ✓<animate attributeName="fill" values="#6E7681;#6E7681;#ADDB67;#ADDB67;#6E7681" keyTimes="0;0.4;0.41;0.95;1" dur="7s" repeatCount="indefinite"/></tspan><tspan fill="#6E7681"> · ci<animate attributeName="fill" values="#6E7681;#6E7681;#C9D1D9;#C9D1D9;#6E7681" keyTimes="0;0.415;0.425;0.95;1" dur="7s" repeatCount="indefinite"/></tspan><tspan fill="#6E7681"> ✓<animate attributeName="fill" values="#6E7681;#6E7681;#ADDB67;#ADDB67;#6E7681" keyTimes="0;0.435;0.445;0.95;1" dur="7s" repeatCount="indefinite"/></tspan><tspan fill="#6E7681"> → deploy<animate attributeName="fill" values="#6E7681;#6E7681;#C792EA;#C792EA;#6E7681" keyTimes="0;0.455;0.465;0.95;1" dur="7s" repeatCount="indefinite"/></tspan></text>
   <rect x="24" y="452" width="84" height="24" rx="6" fill="#0F2A2A" stroke="#7FDBCA" stroke-opacity="0.55"/>
   <text x="66.0" y="468.3" class="mono" font-size="12" fill="#7FDBCA" text-anchor="middle">api</text>
   <rect x="24" y="482" width="84" height="24" rx="6" fill="#0F2A2A" stroke="#7FDBCA" stroke-opacity="0.55"/>
@@ -51,8 +51,8 @@
   <text x="293.0" y="499" class="mono" font-size="13" fill="#8B949E" font-weight="700" text-anchor="middle">silver</text>
   <rect x="362.0" y="479" width="94.0" height="30" rx="7" fill="#2A2410" stroke="#F0C24B" stroke-opacity="0.8"/>
   <text x="409.0" y="499" class="mono" font-size="13" fill="#F0C24B" font-weight="700" text-anchor="middle">gold</text>
-  <text x="351.0" y="472" class="mono" font-size="11" fill="#ADDB67" text-anchor="middle">dq ✓</text>
-  <text x="456" y="534" class="mono" font-size="11.5" fill="#8B949E" text-anchor="end">→ bi · ml · ai apps</text>
+  <text x="351.0" y="472" class="mono" font-size="12" fill="#ADDB67" text-anchor="middle">dq ✓</text>
+  <text x="456" y="534" class="mono" font-size="12" fill="#8B949E" text-anchor="end">→ bi · ml · ai apps</text>
   <g class="flow">
     <rect x="36.0" y="352.0" width="75.2" height="24.0" rx="6" fill="#C792EA" fill-opacity="0.22" stroke="#C792EA" stroke-width="2" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0.35;0.35;0" keyTimes="0;0.02;0.076;0.132;0.95;1" dur="7s" repeatCount="indefinite"/>

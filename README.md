@@ -1,8 +1,7 @@
 <div align="center">
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-dark-mobile.svg">
-  <source media="(max-width: 600px)" srcset="./assets/hero-light-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
   <img src="./assets/hero-light.svg" alt="Alexey Serdtse — Data Engineer | AI-Assisted Development | Databricks · PySpark · AWS · Airflow · Snowflake">
 </picture>
@@ -33,8 +32,7 @@ Data Engineer, 7 years in data. I build batch lakehouse pipelines with **PySpark
 
 <div align="center">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/stack-dark-mobile.svg">
-  <source media="(max-width: 600px)" srcset="./assets/stack-light-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
   <img src="./assets/stack-light.svg" alt="Current work at Yad2: PySpark, Databricks, Python, PostgreSQL, Airflow, AWS, Delta Lake, Unity Catalog · Warehouse and ELT at NICE: Snowflake, dbt, Fivetran, Oracle, SSIS · AI and tools: Claude Code, Git, Jira">
 </picture>
@@ -46,8 +44,7 @@ Data Engineer, 7 years in data. I build batch lakehouse pipelines with **PySpark
 
 <div align="center">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/impact-dark-mobile.svg">
-  <source media="(max-width: 600px)" srcset="./assets/impact-light-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./assets/impact-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/impact-dark.svg">
   <img src="./assets/impact-light.svg" alt="130 TB of active data in the Snowflake environment I administered · 300–400 users on that account · dbt runtime cut from 30+ to 6 minutes · hundreds of data processes audited for the move to the cloud">
 </picture>
@@ -59,8 +56,7 @@ Data Engineer, 7 years in data. I build batch lakehouse pipelines with **PySpark
 
 <div align="center">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/career-dark-mobile.svg">
-  <source media="(max-width: 600px)" srcset="./assets/career-light-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./assets/career-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/career-dark.svg">
   <img src="./assets/career-light.svg" alt="2019 Data Analyst at Shufersal → 2021 BI/ETL Developer at UMI → 2022 Data Engineer at NICE → 2026 Data Engineer at Yad2">
 </picture>
@@ -132,8 +128,7 @@ Guardrails: scoped access, Git rules and least-privilege connections to the engi
 <div align="center">
   <a href="https://github.com/alexeyserdtse/hm_retail_analytics">
     <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-dark-mobile.svg">
-  <source media="(max-width: 600px)" srcset="./assets/project-light-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./assets/project-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/project-dark.svg">
   <img src="./assets/project-light.svg" alt="hm_retail_analytics — a dbt + DuckDB dimensional warehouse over 31.8M H&M transactions, modeled as a Kimball star with SCD2 price history and orchestrated by Airflow">
 </picture>

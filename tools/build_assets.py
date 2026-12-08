@@ -1,8 +1,8 @@
 """Build every README image in GitHub dark/light themes and desktop/mobile layouts.
 
 Usage:  python3 tools/build_assets.py
-Writes assets/<name>-<theme>.svg (desktop, 830 px wide = GitHub's README column)
-and    assets/<name>-<theme>-mobile.svg (480 px wide, stacked layout).
+Writes assets/<name>-<theme>.svg (desktop, drawn at 830 px, shown at 720 px)
+and    assets/<name>-mobile.svg (480 px, stacked layout, both themes inside — see adaptive()).
 
 Icon paths come from tools/icons.json (simple-icons v13, CC0) so the SVGs make no
 external requests. Edit content here, then re-run; don't hand-edit the outputs.
@@ -510,10 +510,37 @@ def project(t, mobile):
 
 BUILDERS = {"hero": hero, "stack": stack, "impact": impact, "career": career, "project": project}
 
+def adaptive(dark_svg, light_svg):
+    """One SVG holding both themes; the image picks one with its own prefers-color-scheme.
+
+    Used for the mobile images: GitHub rewrites <picture> sources whose media mentions
+    prefers-color-scheme (for users with an explicit theme it turns them into "all"),
+    so a combined "(max-width) and (prefers-color-scheme)" source would match on desktop.
+    Mobile sources therefore use a width-only media query and theme themselves here.
+    """
+    import re
+
+    def split(svg):
+        head, rest = svg.split("<style>\n", 1)
+        style, body = rest.split("  </style>\n", 1)
+        return head, style, body.rsplit("</svg>", 1)[0]
+
+    head, style, dark_body = split(dark_svg)
+    _, _, light_body = split(light_svg)
+    light_body = re.sub(r'id="([^"]+)"', r'id="L\1"', light_body)
+    light_body = re.sub(r'href="#([^"]+)"', r'href="#L\1"', light_body)
+    style += ("    .theme-light { display: none; }\n"
+              "    @media (prefers-color-scheme: light) { .theme-dark { display: none; } .theme-light { display: inline; } }\n")
+    return (f"{head}<style>\n{style}  </style>\n"
+            f'  <g class="theme-dark">\n{dark_body}  </g>\n  <g class="theme-light">\n{light_body}  </g>\n</svg>\n')
+
+
 if __name__ == "__main__":
     for name, fn in BUILDERS.items():
         for theme, t in THEMES.items():
-            for mobile in (False, True):
-                out = ASSETS / f"{name}-{theme}{'-mobile' if mobile else ''}.svg"
-                out.write_text(fn(t, mobile))
-                print(out.relative_to(ROOT))
+            out = ASSETS / f"{name}-{theme}.svg"
+            out.write_text(fn(t, False))
+            print(out.relative_to(ROOT))
+        out = ASSETS / f"{name}-mobile.svg"
+        out.write_text(adaptive(fn(THEMES["dark"], True), fn(THEMES["light"], True)))
+        print(out.relative_to(ROOT))

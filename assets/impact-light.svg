@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="830" height="294" viewBox="0 0 830 294" role="img" aria-label="Impact: 130 TB of active data in the Snowflake environment I administered; 300–400 users on that account; dbt project runtime cut from 30+ to 6 minutes; hundreds of data processes audited for the move to the cloud">
+  <style>
+    .mono { font-family: 'JetBrains Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+  </style>
+  <rect x="0.5" y="0.5" width="829" height="293" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="24" y="36" class="mono" font-size="13" fill="#1A7F37">$ <tspan fill="#0969DA">SELECT</tspan> <tspan fill="#31373D">figure, context</tspan> <tspan fill="#0969DA">FROM</tspan> <tspan fill="#31373D">impact;</tspan></text>
+  <rect x="24.0" y="56" width="383.0" height="90" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="42.0" y="96" class="sans" font-size="28" fill="#9A6700" font-weight="800">130 TB</text>
+  <text x="42.0" y="118" class="sans" font-size="14" fill="#31373D">of active data in the Snowflake</text>
+  <text x="42.0" y="136" class="sans" font-size="14" fill="#31373D">environment I administered</text>
+  <rect x="423.0" y="56" width="383.0" height="90" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="441.0" y="96" class="sans" font-size="28" fill="#9A6700" font-weight="800">300–400</text>
+  <text x="441.0" y="118" class="sans" font-size="14" fill="#31373D">users on that</text>
+  <text x="441.0" y="136" class="sans" font-size="14" fill="#31373D">Snowflake account</text>
+  <rect x="24.0" y="160" width="383.0" height="90" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="42.0" y="200" class="sans" font-size="28" fill="#9A6700" font-weight="800">30+ → 6 min</text>
+  <text x="42.0" y="222" class="sans" font-size="14" fill="#31373D">dbt project runtime,</text>
+  <text x="42.0" y="240" class="sans" font-size="14" fill="#31373D">before and after my rework</text>
+  <rect x="423.0" y="160" width="383.0" height="90" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="441.0" y="200" class="sans" font-size="28" fill="#9A6700" font-weight="800">Hundreds</text>
+  <text x="441.0" y="222" class="sans" font-size="14" fill="#31373D">of data processes audited</text>
+  <text x="441.0" y="240" class="sans" font-size="14" fill="#31373D">for the move to the cloud</text>
+  <text x="806" y="280" class="mono" font-size="11.5" fill="#818B98" text-anchor="end">(4 rows)</text>
+</svg>

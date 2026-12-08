@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="462" viewBox="0 0 480 462" role="img" aria-label="Career: 2019 Data Analyst at Shufersal; 2021 BI/ETL Developer at UMI; 2022 Data Engineer at NICE; 2026 Data Engineer at Yad2">
+  <style>
+    @media (prefers-reduced-motion: reduce) { .flow { display: none; } }
+    .mono { font-family: 'JetBrains Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+  </style>
+  <rect x="0.5" y="0.5" width="479" height="461" rx="12" fill="#0D1117" stroke="#30363D"/>
+  <text x="20" y="34" class="mono" font-size="14" fill="#ADDB67">$ <tspan fill="#8B949E">git log --graph career</tspan></text>
+  <path d="M36 74 V 386" stroke="#30363D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 74 V 178" stroke="#F0C24B" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="36" cy="386" r="8" fill="#0D1117" stroke="#7FDBCA" stroke-width="2.5"/>
+  <text x="62" y="392" class="sans" font-size="20" fill="#E6EDF3" font-weight="800">Shufersal</text>
+  <text x="460" y="392" class="mono" font-size="13" fill="#8B949E" text-anchor="end">2019</text>
+  <text x="62" y="416" class="mono" font-size="14" fill="#7FDBCA">Data Analyst</text>
+  <text x="62" y="438" class="sans" font-size="14" fill="#8B949E">Retail, Israel's largest supermarket chain</text>
+  <circle cx="36" cy="282" r="8" fill="#0D1117" stroke="#7FDBCA" stroke-width="2.5"/>
+  <text x="62" y="288" class="sans" font-size="20" fill="#E6EDF3" font-weight="800">UMI</text>
+  <text x="460" y="288" class="mono" font-size="13" fill="#8B949E" text-anchor="end">2021</text>
+  <text x="62" y="312" class="mono" font-size="14" fill="#7FDBCA">BI/ETL Developer</text>
+  <text x="62" y="334" class="sans" font-size="14" fill="#8B949E">Automotive, importer of Chevrolet and Isuzu</text>
+  <circle cx="36" cy="178" r="8" fill="#0D1117" stroke="#82AAFF" stroke-width="2.5"/>
+  <text x="62" y="184" class="sans" font-size="20" fill="#E6EDF3" font-weight="800">NICE</text>
+  <text x="460" y="184" class="mono" font-size="13" fill="#8B949E" text-anchor="end">2022</text>
+  <text x="62" y="208" class="mono" font-size="14" fill="#82AAFF">Data Engineer</text>
+  <text x="62" y="230" class="sans" font-size="14" fill="#8B949E">Enterprise software, contact center leader</text>
+  <circle cx="36" cy="74" r="8" fill="#F0C24B" stroke="#F0C24B" stroke-width="2.5"/>
+  <text x="62" y="80" class="sans" font-size="20" fill="#E6EDF3" font-weight="800">Yad2</text>
+  <text x="460" y="80" class="mono" font-size="13" fill="#F0C24B" text-anchor="end">2026 · HEAD</text>
+  <text x="62" y="104" class="mono" font-size="14" fill="#F0C24B">Data Engineer</text>
+  <text x="62" y="126" class="sans" font-size="14" fill="#8B949E">Israel's largest classifieds marketplace</text>
+  <g class="flow"><circle cx="36" cy="74" r="9" fill="none" stroke="#F0C24B" stroke-width="2"><animate attributeName="r" values="9;16;9" dur="3s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.6;0;0.6" dur="3s" repeatCount="indefinite"/></circle></g>
+</svg>

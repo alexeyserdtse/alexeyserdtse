@@ -14,13 +14,13 @@
 
 ## About
 
-I'm a **Data Engineer** with 7 years in data, building production pipelines on **Databricks**, **PySpark** and **Delta Lake** on **AWS**. I started in data analysis and BI development, moved into ETL engineering, and have worked on both legacy on-prem systems and cloud platforms such as **Snowflake**.
+Data Engineer, 7 years in data. I build batch lakehouse pipelines with **PySpark** on **Databricks**, **Delta Lake** and **Unity Catalog** on **AWS**. Before that I ran a **Snowflake** + **dbt** + **Fivetran** platform at enterprise scale.
 
-- 🛠️ Today at **Yad2** (via NAYA Technologies, part of EPAM) I build and own dozens of PySpark pipelines across bronze, silver and gold — **SCD Type 2**, **MERGE**-based loads, API and PostgreSQL ingestion, orchestrated by **Airflow on MWAA**.
-- ❄️ Before that, 3.5 years at **NICE**: ran a **130 TB Snowflake** environment and was my department's technical owner in an **on-prem → cloud migration**.
-- 🤖 I use **Claude Code** in a gated workflow: agents plan, write and test, and nothing moves on without my sign-off.
-- 📊 Having worked as an analyst and a BI developer, I know what the people downstream need from a pipeline.
-- 🏒 Outside work: hockey, and the analytics behind the game.
+- **Now (Yad2)** — I own dozens of production PySpark pipelines: APIs, PostgreSQL and public government data → bronze / silver / gold, **SCD Type 2** history and **MERGE**-based incremental loads, run as Databricks jobs and scheduled by **Airflow on MWAA**.
+- **Before (NICE)** — I administered a **130 TB Snowflake** account with 300–400 users (RBAC, warehouses, data shares) and was the technical owner of my department's **on-prem → cloud** migration.
+- **How I build** — reusable, config-driven Python classes, every change through code review, and a gated **Claude Code** workflow: agents plan, write and test, but nothing moves forward without my sign-off.
+- **Background** — I started as an analyst and BI developer (Teradata, SQL Server, SSIS), so I design tables for the people who query them.
+- **Off-hours** — hockey, and the analytics behind the game.
 
 <sub><code>$ SELECT context, tools FROM stack ORDER BY recency;</code></sub>
 
@@ -85,13 +85,19 @@ Data Engineer on a team of six responsible for the back end of NICE's data wareh
 
 ## How I work with AI
 
-I work with AI agents the way I'd work with a junior engineer: scoped access, tests first, and my sign-off before anything ships.
+I work with AI agents the way I'd work with a junior engineer: they do the legwork, I own the decisions. Each stage ends at an approval gate, and the next one starts only after I sign off.
 
 ```text
-ticket → facts → design → tests → develop → qa → deliver
-
-# every → is an approval gate: the next stage starts only after I sign off
+ticket   → scope and acceptance criteria
+facts    → read the code, schemas and data the change touches; unclear points become open questions, not guesses
+design   → approach, affected tables and columns
+tests    → written before the code
+develop  → PySpark implementation
+qa       → verify results against the acceptance criteria
+deliver  → branch + PR → the team's regular code review
 ```
+
+Guardrails: scoped access, Git rules and least-privilege connections to the engineering and data systems the agents use.
 
 <sub><code>$ ls ~/projects</code></sub>
 
@@ -103,7 +109,9 @@ ticket → facts → design → tests → develop → qa → deliver
   </a>
 </div>
 
-Also built on my own time, to work with tools my day job doesn't use yet:
+**[hm_retail_analytics](https://github.com/alexeyserdtse/hm_retail_analytics)** — dbt + DuckDB dimensional warehouse over 31.8M H&M transactions: Kimball star schema, SCD2 price history, Airflow orchestration, SQLFluff linting.
+
+Side projects (repos not public yet), built to work with tools my day job doesn't use:
 
 - **Earthquake & weather lakehouse** — medallion lakehouse on USGS and NWS APIs with SCD2, Great Expectations checks, H3 hex binning and backfill DAGs · `Airflow` `Spark` `Iceberg` `MinIO` `Docker Compose`
 - **Transport & flights medallion** — bronze/silver/gold for OpenSky, BTS, UK CAA and OurAirports data · `Databricks` `Delta Lake` `Unity Catalog` `Prefect`
@@ -117,7 +125,7 @@ Also built on my own time, to work with tools my day job doesn't use yet:
 - **BA in Economics** — Western Galilee College
 - **Cloud & Big Data Engineer program** — NAYA College · **BI Developer program** — Technion
 - **Associate Data Engineer** — DataCamp
-- 🌐 Russian and Hebrew native, English advanced
+- Languages: Russian and Hebrew (native), English (advanced)
 
 <sub><code>$ mail alexey</code></sub>
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="Career: 2019 Shufersal, data analyst; 2021 UMI, BI/ETL developer; 2022 NICE, data engineer; 2026 Yad2, data engineer (current)">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="Career: 2019 Data Analyst at Shufersal; 2021 BI/ETL Developer at UMI; 2022 Data Engineer at NICE; 2026 Data Engineer at Yad2 (current)">
   <style>
     @media (prefers-reduced-motion: reduce) { .flow { display: none; } }
     .mono { font-family: 'JetBrains Mono', SFMono-Regular, ui-monospace, Consolas, monospace; }
@@ -33,22 +33,22 @@
 
   <g class="sans" text-anchor="middle">
     <text x="110" y="132" font-size="19" font-weight="800" fill="#EDF0F5">Shufersal</text>
-    <text x="110" y="156" font-size="13" fill="#7FDBCA" class="mono">Data analyst</text>
+    <text x="110" y="156" font-size="13" fill="#7FDBCA" class="mono">Data Analyst</text>
     <text x="110" y="180" font-size="12.5" fill="#919BAC">Retail, Israel's largest</text>
     <text x="110" y="198" font-size="12.5" fill="#919BAC">supermarket chain</text>
 
     <text x="370" y="132" font-size="19" font-weight="800" fill="#EDF0F5">UMI</text>
-    <text x="370" y="156" font-size="13" fill="#7FDBCA" class="mono">BI/ETL developer</text>
+    <text x="370" y="156" font-size="13" fill="#7FDBCA" class="mono">BI/ETL Developer</text>
     <text x="370" y="180" font-size="12.5" fill="#919BAC">Automotive, importer of</text>
     <text x="370" y="198" font-size="12.5" fill="#919BAC">Chevrolet and Isuzu</text>
 
     <text x="630" y="132" font-size="19" font-weight="800" fill="#EDF0F5">NICE</text>
-    <text x="630" y="156" font-size="13" fill="#82AAFF" class="mono">Data engineer</text>
+    <text x="630" y="156" font-size="13" fill="#82AAFF" class="mono">Data Engineer</text>
     <text x="630" y="180" font-size="12.5" fill="#919BAC">Enterprise software,</text>
     <text x="630" y="198" font-size="12.5" fill="#919BAC">contact center leader</text>
 
     <text x="890" y="132" font-size="19" font-weight="800" fill="#EDF0F5">Yad2</text>
-    <text x="890" y="156" font-size="13" fill="#F0C24B" class="mono">Data engineer</text>
+    <text x="890" y="156" font-size="13" fill="#F0C24B" class="mono">Data Engineer</text>
     <text x="890" y="180" font-size="12.5" fill="#919BAC">Israel's largest</text>
     <text x="890" y="198" font-size="12.5" fill="#919BAC">classifieds marketplace</text>
   </g>

@@ -44,7 +44,7 @@ def esc(s):
 
 
 DESKTOP_W = 830      # design canvas, matches GitHub's README column
-DESKTOP_SHOWN = 720  # rendered width on desktop (~87%), so cards don't dominate the page
+DESKTOP_SHOWN = 830  # intrinsic width; README sets width="100%" so images align with the text column
 
 
 def frame(w, h, t, body, label, animated=False):
@@ -207,7 +207,7 @@ def pipeline(x0, y0, width, t):
     ry = y0 + ph + 44
     run_cx, run_cy = x0 + 5, ry - 5
     p.append(f'  <circle cx="{run_cx}" cy="{run_cy}" r="4.5" fill="{t["orange"]}"/>')
-    p.append(text(x0 + 17, ry, f'run <tspan fill="{t["muted"]}" font-weight="400">· airflow on mwaa</tspan>', t, 13, "text", "mono", 700))
+    p.append(text(x0 + 17, ry, f'run <tspan fill="{t["muted"]}" font-weight="400">· airflow</tspan>', t, 13, "text", "mono", 700))
     # release steps light up in order once the agents finish: pr → ✓ → ci → ✓ → deploy
     def step(label, lit, at):
         kts = _kt(0, at, at + 0.01, 0.95, 1)

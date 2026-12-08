@@ -3,7 +3,7 @@
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <img src="./assets/hero-light.svg" alt="Alexey Serdtse — Data Engineer | AI-Assisted Development | Databricks · PySpark · AWS · Airflow · Snowflake">
+  <img src="./assets/hero-light.svg" alt="Alexey Serdtse — Data Engineer | AI-Assisted Development | Databricks · PySpark · AWS · Airflow · Snowflake" width="100%">
 </picture>
 
 <br/>
@@ -14,7 +14,7 @@
 
 </div>
 
-<sub><code>$ cat about.md</code></sub>
+<code>$ cat about.md</code>
 
 ## About
 
@@ -26,7 +26,7 @@ Data Engineer, 7 years in data. I build batch lakehouse pipelines with **PySpark
 - **Background** — I started as an analyst and BI developer (Teradata, SQL Server, SSIS), so I design tables for the people who query them.
 - **Off-hours** — hockey, and the analytics behind the game.
 
-<sub><code>$ SELECT context, tools FROM stack ORDER BY recency;</code></sub>
+<code>$ SELECT context, tools FROM stack ORDER BY recency;</code>
 
 ## Stack
 
@@ -34,11 +34,11 @@ Data Engineer, 7 years in data. I build batch lakehouse pipelines with **PySpark
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-  <img src="./assets/stack-light.svg" alt="Current work at Yad2: PySpark, Databricks, Python, PostgreSQL, Airflow, AWS, Delta Lake, Unity Catalog · Warehouse and ELT at NICE: Snowflake, dbt, Fivetran, Oracle, SSIS · AI and tools: Claude Code, Git, Jira">
+  <img src="./assets/stack-light.svg" alt="Current work at Yad2: PySpark, Databricks, Python, PostgreSQL, Airflow, AWS, Delta Lake, Unity Catalog · Warehouse and ELT at NICE: Snowflake, dbt, Fivetran, Oracle, SSIS · AI and tools: Claude Code, Git, Jira" width="100%">
 </picture>
 </div>
 
-<sub><code>$ SELECT figure, context FROM impact;</code></sub>
+<code>$ SELECT figure, context FROM impact;</code>
 
 ## Impact
 
@@ -46,11 +46,11 @@ Data Engineer, 7 years in data. I build batch lakehouse pipelines with **PySpark
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/impact-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/impact-dark.svg">
-  <img src="./assets/impact-light.svg" alt="130 TB of active data in the Snowflake environment I administered · 300–400 users on that account · dbt runtime cut from 30+ to 6 minutes · hundreds of data processes audited for the move to the cloud">
+  <img src="./assets/impact-light.svg" alt="130 TB of active data in the Snowflake environment I administered · 300–400 users on that account · dbt runtime cut from 30+ to 6 minutes · hundreds of data processes audited for the move to the cloud" width="100%">
 </picture>
 </div>
 
-<sub><code>$ git log --oneline experience/</code></sub>
+<code>$ git log --oneline experience/</code>
 
 ## Experience
 
@@ -58,7 +58,7 @@ Data Engineer, 7 years in data. I build batch lakehouse pipelines with **PySpark
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/career-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/career-dark.svg">
-  <img src="./assets/career-light.svg" alt="2019 Data Analyst at Shufersal → 2021 BI/ETL Developer at UMI → 2022 Data Engineer at NICE → 2026 Data Engineer at Yad2">
+  <img src="./assets/career-light.svg" alt="2019 Data Analyst at Shufersal → 2021 BI/ETL Developer at UMI → 2022 Data Engineer at NICE → 2026 Data Engineer at Yad2" width="100%">
 </picture>
 </div>
 
@@ -103,7 +103,7 @@ Data Engineer on a team of six responsible for the back end of NICE's data wareh
 
 </details>
 
-<sub><code>$ claude --workflow gated</code></sub>
+<code>$ claude --workflow gated</code>
 
 ## How I work with AI
 
@@ -121,7 +121,7 @@ deliver  → branch + PR → the team's regular code review
 
 Guardrails: scoped access, Git rules and least-privilege connections to the engineering and data systems the agents use.
 
-<sub><code>$ ls ~/projects</code></sub>
+<code>$ ls ~/projects</code>
 
 ## Projects
 
@@ -130,7 +130,7 @@ Guardrails: scoped access, Git rules and least-privilege connections to the engi
     <picture>
   <source media="(max-width: 600px)" srcset="./assets/project-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/project-dark.svg">
-  <img src="./assets/project-light.svg" alt="hm_retail_analytics — a dbt + DuckDB dimensional warehouse over 31.8M H&M transactions, modeled as a Kimball star with SCD2 price history and orchestrated by Airflow">
+  <img src="./assets/project-light.svg" alt="hm_retail_analytics — a dbt + DuckDB dimensional warehouse over 31.8M H&M transactions, modeled as a Kimball star with SCD2 price history and orchestrated by Airflow" width="100%">
 </picture>
   </a>
 </div>
@@ -143,7 +143,7 @@ Side projects (repos not public yet), built to work with tools my day job doesn'
 - **Transport & flights medallion** — bronze/silver/gold for OpenSky, BTS, UK CAA and OurAirports data · `Databricks` `Delta Lake` `Unity Catalog` `Prefect`
 - **Config-driven pipeline** — Asset Bundles, a reusable Python wheel, dataset-driven scheduling and config-based onboarding · `Airflow` `Databricks` `Python wheel`
 
-<sub><code>$ cat education.txt</code></sub>
+<code>$ cat education.txt</code>
 
 ## Education
 
@@ -153,7 +153,7 @@ Side projects (repos not public yet), built to work with tools my day job doesn'
 - **Associate Data Engineer** — DataCamp
 - Languages: Russian and Hebrew (native), English (advanced)
 
-<sub><code>$ mail alexey</code></sub>
+<code>$ mail alexey</code>
 
 <div align="center">
 

@@ -43,9 +43,15 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+DESKTOP_W = 830      # design canvas, matches GitHub's README column
+DESKTOP_SHOWN = 720  # rendered width on desktop (~87%), so cards don't dominate the page
+
+
 def frame(w, h, t, body, label, animated=False):
+    shown_w = DESKTOP_SHOWN if w == DESKTOP_W else w
+    shown_h = round(h * shown_w / w)
     motion = "    @media (prefers-reduced-motion: reduce) { .flow { display: none; } }\n" if animated else ""
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{shown_w}" height="{shown_h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">
   <style>
 {motion}    .mono {{ font-family: {MONO}; }}
     .sans {{ font-family: {SANS}; }}
@@ -186,7 +192,7 @@ def pipeline(x0, y0, width, t):
     for i, s in enumerate(stages):
         x = x0 + 12 + i * (sw + gap)
         stage_x.append(x)
-        p.append(chip(round(x, 1), sy, round(sw, 1), s, t, "purple", 24, 11.5))
+        p.append(chip(round(x, 1), sy, round(sw, 1), s, t, "purple", 24, 12))
         a = s_start + i * s_len
         anim.append(glow(x, sy, sw, 24, 6, t["purple"], a, a + s_len * 1.6, hold=0.35))
     # progress bar of the agent run
@@ -211,7 +217,7 @@ def pipeline(x0, y0, width, t):
     rel = [("pr", t["body"], 0.01), (" ✓", t["green"], 0.03), (" · ci", t["body"], 0.045),
            (" ✓", t["green"], 0.065), (" → deploy", t["purple"], 0.085)]
     label = "".join(step(lab, col, pb_end + off) for lab, col, off in rel)
-    p.append(f'  <text x="{x0 + width}" y="{ry}" class="mono" font-size="11.5" font-weight="700" text-anchor="end">{label}</text>')
+    p.append(f'  <text x="{x0 + width}" y="{ry}" class="mono" font-size="12" font-weight="700" text-anchor="end" xml:space="preserve">{label}</text>')
 
     # ---- deploy link: deliver chip → run dot
     dx = stage_x[4] + sw / 2
@@ -254,8 +260,8 @@ def pipeline(x0, y0, width, t):
     anim.append(glow(xs[2], mid - 15, node_w, 30, 7, t["yellow"], t_g, min(t_g + 0.12, 0.94)))
     anim.append(rect_pulse(xs[2], mid - 15, node_w, 30, 7, 10, t["yellow"], t_g + 0.02, min(t_g + 0.12, 0.96)))
 
-    p.append(text(round((xs[1] + node_w + xs[2]) / 2, 1), mid - 22, "dq ✓", t, 11, "green", "mono", anchor="middle"))
-    p.append(text(x0 + width, mid + 40, "→ bi · ml · ai apps", t, 11.5, "muted", "mono", anchor="end"))
+    p.append(text(round((xs[1] + node_w + xs[2]) / 2, 1), mid - 22, "dq ✓", t, 12, "green", "mono", anchor="middle"))
+    p.append(text(x0 + width, mid + 40, "→ bi · ml · ai apps", t, 12, "muted", "mono", anchor="end"))
 
     body = "\n".join(lines) + "\n" + "\n".join(p) + '\n  <g class="flow">\n' + "\n".join(anim) + "\n  </g>"
     return body, mid + 48
@@ -263,19 +269,19 @@ def pipeline(x0, y0, width, t):
 
 def hero(t, mobile):
     if not mobile:
-        w, h = 830, 340
+        w, h = 830, 292
         b = [f'  <path d="M0.5 38 V12.5 A12 12 0 0 1 12.5 0.5 H{w - 12.5} A12 12 0 0 1 {w - 0.5} 12.5 V38 Z" fill="{t["panel"]}"/>',
              f'  <line x1="1" y1="38" x2="{w - 1}" y2="38" stroke="{t["border"]}"/>',
-             text(20, 24, f'alexey<tspan fill="{t["faint"]}">@</tspan><tspan fill="{t["teal"]}">lakehouse</tspan><tspan fill="{t["faint"]}">:~$</tspan>', t, 13, "text", "mono"),
-             text(w - 20, 24, "Israel · UTC+2", t, 12, "muted", "mono", anchor="end"),
-             prompt(24, 84, "whoami", t, 14),
-             text(22, 136, "Alexey Serdtse", t, 48, "text", "sans", 800, extra=' letter-spacing="-1"'),
-             prompt(24, 180, "cat headline.txt", t, 14),
-             text(24, 210, f'Data Engineer <tspan fill="{t["faint"]}" font-weight="400">|</tspan> AI-Assisted Development', t, 19, "text", "sans", 700),
-             text(24, 238, "Databricks · PySpark · AWS · Airflow · Snowflake", t, 16, "body"),
-             prompt(24, 286, "echo $CURRENT", t, 14),
-             text(156, 286, f'<tspan fill="{t["faint"]}">→</tspan> Data Engineer at Yad2', t, 14, "yellow", "mono")]
-        flow, _ = pipeline(470, 58, 336, t)
+             text(20, 24, f'alexey<tspan fill="{t["faint"]}">@</tspan><tspan fill="{t["teal"]}">lakehouse</tspan><tspan fill="{t["faint"]}">:~$</tspan>', t, 13.5, "text", "mono"),
+             text(w - 20, 24, "Israel · UTC+2", t, 13, "muted", "mono", anchor="end"),
+             prompt(24, 76, "whoami", t, 14),
+             text(22, 122, "Alexey Serdtse", t, 42, "text", "sans", 800, extra=' letter-spacing="-1"'),
+             prompt(24, 162, "cat headline.txt", t, 14),
+             text(24, 190, f'Data Engineer <tspan fill="{t["faint"]}" font-weight="400">|</tspan> AI-Assisted Development', t, 18.5, "text", "sans", 700),
+             text(24, 216, "Databricks · PySpark · AWS · Airflow · Snowflake", t, 16, "body"),
+             prompt(24, 262, "echo $CURRENT", t, 14),
+             text(156, 262, f'<tspan fill="{t["faint"]}">→</tspan> Data Engineer at Yad2', t, 14, "yellow", "mono")]
+        flow, _ = pipeline(470, 52, 336, t)
         b.append(flow)
     else:
         w, h = 480, 590
@@ -401,13 +407,13 @@ def impact(t, mobile):
         cw = (w - 48 - 16) / 2
         for i, (fig, ctx) in enumerate(IMPACT):
             cx = 24 + (i % 2) * (cw + 16)
-            cy = 56 + (i // 2) * 104
-            b.append(f'  <rect x="{cx:.1f}" y="{cy}" width="{cw:.1f}" height="90" rx="8" fill="{t["panel"]}" stroke="{t["border"]}"/>')
-            b.append(text(round(cx + 18, 1), cy + 40, fig, t, 28, "yellow", "sans", 800))
+            cy = 56 + (i // 2) * 76
+            b.append(f'  <rect x="{cx:.1f}" y="{cy}" width="{cw:.1f}" height="64" rx="8" fill="{t["panel"]}" stroke="{t["border"]}"/>')
+            b.append(text(round(cx + 16, 1), cy + 41, fig, t, 24, "yellow", "sans", 800))
             for j, line in enumerate(ctx):
-                b.append(text(round(cx + 18, 1), cy + 62 + j * 18, line, t, 14, "body"))
-        h = 56 + 2 * 104 + 30
-        b.append(text(w - 24, h - 14, "(4 rows)", t, 11.5, "faint", "mono", anchor="end"))
+                b.append(text(round(cx + 172, 1), cy + 28 + j * 18, line, t, 13.5, "body"))
+        h = 56 + 2 * 76 + 28
+        b.append(text(w - 24, h - 14, "(4 rows)", t, 12, "faint", "mono", anchor="end"))
     else:
         w = 480
         b.append(sql_header(t, 20, 34, "figure, context", "impact;", "", 13))
